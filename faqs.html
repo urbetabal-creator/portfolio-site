@@ -17,25 +17,25 @@
        THEME TOKENS
     ══════════════════════════════════════ */
     :root {
-      --cyan:#00D4FF; --cyan2:#22D3EE; --cyan-glow:rgba(0,212,255,0.18);
-      --accent:#F5A97F; --accent-glow:rgba(245,169,127,0.18);
+      --cyan:var(--accent); --cyan2:var(--accent); --cyan-glow:rgba(var(--acc-rgb),0.18);
+      --accent:var(--accent); --accent-glow:rgba(var(--acc-rgb),0.18);
       --r:12px; --r2:8px;
       transition: background 0.4s, color 0.4s;
     }
 
     [data-theme="dark"] {
-      --bg:#0A0F1E; --bg2:#0F172A; --bg3:#1E2937;
-      --nav-bg:rgba(10,15,30,0.68);
-      --card:#111827; --card2:#1a2332;
+      --bg:#191919; --bg2:#222222; --bg3:#292929;
+      --nav-bg:rgba(25,25,25,0.68);
+      --card:#222222; --card2:#292929;
       --glass-bg:rgba(255,255,255,0.035); --glass-bg-hover:rgba(255,255,255,0.06);
       --glass-border:rgba(255,255,255,0.09); --glass-highlight:rgba(255,255,255,0.07);
       --glass-shadow:0 8px 32px rgba(0,0,0,0.35);
       --text:#F1F5F9; --muted:#94A3B8; --dim:#334155;
       --border:rgba(255,255,255,0.07);
       --border2:rgba(255,255,255,0.12);
-      --navy:#0F172A; --navy2:#1E2937;
-      --section-alt:#0D1526;
-      --stat-bg:#111827;
+      --navy:#222222; --navy2:#292929;
+      --section-alt:#1F1F1F;
+      --stat-bg:#222222;
       --input-bg:rgba(255,255,255,0.05);
       --input-border:rgba(255,255,255,0.1);
       --shadow:rgba(0,0,0,0.4);
@@ -48,10 +48,10 @@
       --glass-bg:rgba(255,253,248,0.4); --glass-bg-hover:rgba(255,253,248,0.6);
       --glass-border:rgba(0,0,0,0.1); --glass-highlight:rgba(255,255,255,0.85);
       --glass-shadow:0 8px 32px rgba(41,37,27,0.14);
-      --text:#0F172A; --muted:#5B6472; --dim:#CBD5E1;
+      --text:#222222; --muted:#5B6472; --dim:#CBD5E1;
       --border:rgba(0,0,0,0.1); 
       --border2:rgba(0,0,0,0.16);
-      --navy:#0F172A; --navy2:#1E2937;
+      --navy:#222222; --navy2:#292929;
       --section-alt:#E6E0CE;
       --stat-bg:#F9F6EC;
       --input-bg:rgba(0,0,0,0.04);
@@ -194,7 +194,7 @@
     ══════════════════════════════════════ */
     .curtain{
       position:fixed;inset:0;z-index:10000;pointer-events:none;
-      background:linear-gradient(135deg,var(--cyan2,#22D3EE) 0%,var(--cyan,#00D4FF) 100%);
+      background:linear-gradient(135deg,var(--cyan2,var(--accent)) 0%,var(--cyan,var(--accent)) 100%);
       transform:translateX(-101%);visibility:hidden;will-change:transform;
     }
     .curtain::after{
@@ -280,7 +280,7 @@
       font-size:1.05rem;line-height:1;
       overflow:hidden;
     }
-    .theme-btn:hover{border-color:rgba(0,212,255,0.4)}
+    .theme-btn:hover{border-color:rgba(var(--acc-rgb),0.4)}
     .theme-btn-icon{
       display:inline-block;
       transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),opacity 0.25s;
@@ -288,7 +288,7 @@
     .theme-btn-icon.swap{transform:rotate(180deg) scale(0.4);opacity:0}
     .nav-cta{
       font-size:0.8rem;font-weight:700;letter-spacing:0.02em;
-      color:#0A0F1E;background:var(--cyan);
+      color:#191919;background:var(--cyan);
       border:none;padding:10px 20px;border-radius:var(--r2);
       cursor:pointer;text-decoration:none;
       transition:opacity 0.18s,transform 0.15s,box-shadow 0.2s;
@@ -355,7 +355,7 @@
       padding:130px 6% 80px;
       background:transparent;
     }
-    [data-theme="dark"] #hero{background:linear-gradient(135deg,rgba(10,15,30,0.6) 0%,rgba(15,23,42,0.4) 100%)}
+    [data-theme="dark"] #hero{background:linear-gradient(135deg,rgba(25,25,25,0.6) 0%,rgba(34,34,34,0.4) 100%)}
     [data-theme="light"] #hero{background:linear-gradient(135deg,rgba(250,249,245,0.5) 0%,rgba(243,241,234,0.4) 100%)}
     .hero-inner{
       max-width:1100px;margin:0 auto;width:100%;
@@ -365,7 +365,7 @@
     @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:48px}}
     .hero-badge{
       display:inline-flex;align-items:center;gap:8px;
-      background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);
+      background:rgba(var(--acc-rgb),0.1);border:1px solid rgba(var(--acc-rgb),0.25);
       backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);
       border-radius:100px;padding:6px 14px;
       font-size:0.72rem;font-weight:600;color:var(--cyan);
@@ -406,7 +406,7 @@
 
     .btn-primary.push-btn .push-outer{background:none}
     .btn-primary.push-btn .push-inner{background-image:linear-gradient(135deg,var(--cyan2),var(--cyan))}
-    .btn-primary.push-btn .push-label{color:#0A0F1E}
+    .btn-primary.push-btn .push-label{color:#191919}
 
     .btn-ghost.push-btn .push-outer{background:none;border:1px solid var(--border2);border-radius:inherit}
     .btn-ghost.push-btn .push-inner{background-image:linear-gradient(135deg,var(--card2),var(--card))}
@@ -414,8 +414,8 @@
     .hero-photo-col{display:flex;justify-content:center;align-items:center}
     .hero-photo-frame{
       position:relative;width:300px;height:300px;border-radius:50%;overflow:hidden;
-      border:3px solid rgba(0,212,255,0.35);
-      box-shadow:0 0 0 8px rgba(0,212,255,0.06),0 0 60px rgba(0,212,255,0.15);
+      border:3px solid rgba(var(--acc-rgb),0.35);
+      box-shadow:0 0 0 8px rgba(var(--acc-rgb),0.06),0 0 60px rgba(var(--acc-rgb),0.15);
     }
     .hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:55% 65%;transform:scale(1.8);transform-origin:55% 65%;filter:saturate(0.85) contrast(1.06) brightness(0.97) hue-rotate(-6deg)}
     @media(max-width:640px){.hero-photo-frame{width:220px;height:220px}}
@@ -424,7 +424,7 @@
        SERVICES
     ══════════════════════════════════════ */
     #services{background:transparent;transition:background 0.4s}
-    [data-theme="dark"] #services{background:linear-gradient(180deg,rgba(10,15,30,0.55) 0%,rgba(15,23,42,0.7) 100%)}
+    [data-theme="dark"] #services{background:linear-gradient(180deg,rgba(25,25,25,0.55) 0%,rgba(34,34,34,0.7) 100%)}
     [data-theme="light"] #services{background:linear-gradient(180deg,rgba(250,249,245,0.6) 0%,rgba(243,241,234,0.75) 100%)}
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
     @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
@@ -459,10 +459,10 @@
     .svc-spotlight{
       position:absolute;inset:0;z-index:0;pointer-events:none;
       opacity:0;transition:opacity 0.3s;
-      background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,0.14),transparent 65%);
+      background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(var(--acc-rgb),0.14),transparent 65%);
     }
     .svc-card:hover .svc-spotlight{opacity:1}
-    .svc-card:hover{background:var(--glass-bg-hover);box-shadow:0 20px 55px var(--shadow), inset 0 1px 0 var(--glass-highlight);border-color:rgba(0,212,255,0.35)}
+    .svc-card:hover{background:var(--glass-bg-hover);box-shadow:0 20px 55px var(--shadow), inset 0 1px 0 var(--glass-highlight);border-color:rgba(var(--acc-rgb),0.35)}
     .svc-card:hover::before{opacity:1}
     .svc-card > *:not(.svc-spotlight){position:relative;z-index:1}
     .svc-icon{
@@ -494,7 +494,7 @@
        WORKFLOW
     ══════════════════════════════════════ */
     #workflow{background:transparent;padding:100px 6%;position:relative;z-index:1;transition:background 0.4s}
-    [data-theme="dark"] #workflow{background:rgba(15,23,42,0.9)}
+    [data-theme="dark"] #workflow{background:rgba(34,34,34,0.9)}
     [data-theme="light"] #workflow{background:rgba(243,241,234,0.94)}
     .flow-wrap{max-width:1100px;margin:0 auto}
     .flow-steps{display:flex;align-items:stretch;gap:0;overflow-x:auto;overflow-y:visible;padding:14px 0 8px;scroll-behavior:smooth}
@@ -507,7 +507,7 @@
       border-radius:var(--r);padding:24px 16px;text-align:center;
       transition:background 0.2s,border-color 0.2s,transform 0.2s,box-shadow 0.2s;cursor:default;
     }
-    .flow-step:hover{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.3);transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+    .flow-step:hover{background:rgba(var(--acc-rgb),0.08);border-color:rgba(var(--acc-rgb),0.3);transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
     .flow-arrow{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:32px;color:var(--cyan);opacity:0.5;font-size:1.1rem}
     @media(max-width:700px){.flow-arrow{transform:rotate(90deg);margin:4px auto}}
     .flow-icon{font-size:1.5rem;margin-bottom:10px;display:block}
@@ -515,8 +515,8 @@
     .flow-step-title{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.3;transition:color 0.4s}
     .flow-step-desc{font-size:0.72rem;color:var(--muted);line-height:1.6;transition:color 0.4s}
     .flow-badge{display:inline-block;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border-radius:100px;margin-top:8px}
-    .flow-badge.trigger{background:rgba(0,212,255,0.12);color:var(--cyan)}
-    .flow-badge.action{background:rgba(99,102,241,0.15);color:#a5b4fc}
+    .flow-badge.trigger{background:rgba(var(--acc-rgb),0.12);color:var(--cyan)}
+    .flow-badge.action{background:rgba(var(--acc-rgb),0.15);color:var(--accent)}
     .flow-badge.condition{background:rgba(244,114,182,0.15);color:#f9a8d4}
     .flow-badge.done{background:rgba(34,197,94,0.12);color:#86efac}
 
@@ -533,18 +533,18 @@
       display:inline-flex;align-items:center;gap:8px;
       transition:border-color 0.2s,color 0.2s,background 0.2s,transform 0.15s,box-shadow 0.2s;
     }
-    .ind-tab:hover{border-color:rgba(0,212,255,0.4);color:var(--text);transform:translateY(-1px)}
+    .ind-tab:hover{border-color:rgba(var(--acc-rgb),0.4);color:var(--text);transform:translateY(-1px)}
     .ind-tab.active{
-      background:var(--cyan);border-color:var(--cyan);color:#0A0F1E;
-      box-shadow:0 4px 18px rgba(0,212,255,0.35);
+      background:var(--cyan);border-color:var(--cyan);color:#191919;
+      box-shadow:0 4px 18px rgba(var(--acc-rgb),0.35);
     }
     .ind-attrib{margin-top:14px;font-size:0.72rem;color:var(--dim);transition:color 0.4s}
     .flow-steps{transition:opacity 0.2s}
     .flow-steps.pg-swap{opacity:0}
     .flow-step{position:relative}
     .flow-step.pg-active{
-      border-color:var(--cyan);background:rgba(0,212,255,0.08);
-      box-shadow:0 0 0 1px rgba(0,212,255,0.35),0 10px 30px rgba(0,212,255,0.18);
+      border-color:var(--cyan);background:rgba(var(--acc-rgb),0.08);
+      box-shadow:0 0 0 1px rgba(var(--acc-rgb),0.35),0 10px 30px rgba(var(--acc-rgb),0.18);
       transform:translateY(-4px);
     }
     .flow-step.pg-active .flow-step-title{color:var(--cyan)}
@@ -568,7 +568,7 @@
     .pg-panel-left{display:flex;flex-direction:column;justify-content:center;gap:14px}
     .pg-run-btn{
       font-family:var(--font-body);font-size:0.9rem;font-weight:700;
-      color:#0A0F1E;background:var(--cyan);border:none;
+      color:#191919;background:var(--cyan);border:none;
       padding:16px 22px;border-radius:var(--r2);cursor:pointer;
       transition:opacity 0.18s,transform 0.15s,box-shadow 0.2s;
     }
@@ -577,11 +577,11 @@
     .pg-hint{font-size:0.78rem;color:var(--muted);line-height:1.6;transition:color 0.4s}
 
     .pg-console{
-      background:#080B14;border:1px solid var(--border2);border-radius:var(--r);
+      background:#191919;border:1px solid var(--border2);border-radius:var(--r);
       overflow:hidden;font-family:'SF Mono',Consolas,'Courier New',monospace;
       box-shadow:0 20px 50px var(--shadow);
     }
-    [data-theme="light"] .pg-console{background:#0d1420}
+    [data-theme="light"] .pg-console{background:#1F1F1F}
     .pg-console-head{
       display:flex;align-items:center;gap:6px;padding:10px 14px;
       background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);
@@ -628,7 +628,7 @@
       box-shadow:inset 0 1px 0 var(--glass-highlight);
       transition:border-color 0.4s,background 0.3s,transform 0.2s;
     }
-    .pg-trust-item:hover{border-color:rgba(0,212,255,0.3);background:var(--glass-bg-hover);transform:translateY(-2px)}
+    .pg-trust-item:hover{border-color:rgba(var(--acc-rgb),0.3);background:var(--glass-bg-hover);transform:translateY(-2px)}
     .pg-trust-icon{font-size:1.3rem;line-height:1;flex-shrink:0}
     .pg-trust-title{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:4px;transition:color 0.4s}
     .pg-trust-sub{font-size:0.78rem;color:var(--muted);line-height:1.5;transition:color 0.4s}
@@ -637,7 +637,7 @@
        TOOLS
     ══════════════════════════════════════ */
     #tools{background:transparent;transition:background 0.4s}
-    [data-theme="dark"] #tools{background:linear-gradient(180deg,rgba(15,23,42,0.7) 0%,rgba(10,15,30,0.55) 100%)}
+    [data-theme="dark"] #tools{background:linear-gradient(180deg,rgba(34,34,34,0.7) 0%,rgba(25,25,25,0.55) 100%)}
     [data-theme="light"] #tools{background:linear-gradient(180deg,rgba(243,241,234,0.75) 0%,rgba(250,249,245,0.6) 100%)}
     .tools-marquee{
       position:relative;
@@ -675,9 +675,9 @@
       flex:0 0 auto;width:150px;
       transition:background 0.2s;cursor:default;
     }
-    .tool-chip:hover{background:rgba(0,212,255,0.05)}
+    .tool-chip:hover{background:rgba(var(--acc-rgb),0.05)}
     .tool-chip-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);backdrop-filter:blur(10px) saturate(160%);-webkit-backdrop-filter:blur(10px) saturate(160%);border:1px solid var(--glass-border);flex-shrink:0;overflow:hidden;font-size:1.4rem;transition:background 0.3s,border-color 0.4s;will-change:transform;}
-    .tool-chip:hover .tool-chip-icon{border-color:rgba(0,212,255,0.3)}
+    .tool-chip:hover .tool-chip-icon{border-color:rgba(var(--acc-rgb),0.3)}
     .tool-chip-icon img{width:28px;height:28px;object-fit:contain}
     .tool-chip-name{font-size:0.78rem;font-weight:600;color:var(--text);transition:color 0.4s;text-align:center}
     @media(max-width:560px){.tool-chip{width:130px}}
@@ -686,7 +686,7 @@
        ABOUT — NO PHOTO, PROMINENT RESUME
     ══════════════════════════════════════ */
     #about{background:transparent;transition:background 0.4s}
-    [data-theme="dark"] #about{background:linear-gradient(180deg,rgba(10,15,30,0.55) 0%,rgba(15,23,42,0.7) 100%)}
+    [data-theme="dark"] #about{background:linear-gradient(180deg,rgba(25,25,25,0.55) 0%,rgba(34,34,34,0.7) 100%)}
     [data-theme="light"] #about{background:linear-gradient(180deg,rgba(250,249,245,0.6) 0%,rgba(243,241,234,0.75) 100%)}
     .about-content{max-width:760px}
     .about-text p{font-size:0.95rem;color:var(--muted);line-height:1.85;margin-bottom:18px;transition:color 0.4s}
@@ -699,7 +699,7 @@
       border-radius:var(--r);padding:20px 22px;
       transition:background 0.3s,border-color 0.4s,transform 0.2s;cursor:default;
     }
-    .about-stat:hover{transform:translateY(-2px);background:var(--glass-bg-hover);border-color:rgba(0,212,255,0.3)}
+    .about-stat:hover{transform:translateY(-2px);background:var(--glass-bg-hover);border-color:rgba(var(--acc-rgb),0.3)}
     .about-stat-num{font-size:2rem;font-weight:900;color:var(--text);letter-spacing:-0.04em;line-height:1;transition:color 0.4s}
     .about-stat-num .acc{color:var(--cyan2)}
     .about-stat-label{font-size:0.75rem;color:var(--muted);margin-top:4px;font-weight:500;transition:color 0.4s}
@@ -711,7 +711,7 @@
     .rb-g{position:absolute;inset:0;background:#1DB954;opacity:0;transition:opacity 300ms ease;z-index:3}
     .rb-dots,.rb-ck{position:absolute;left:50%;top:50%;z-index:5;transition:opacity 220ms ease,transform 420ms cubic-bezier(.32,.72,0,1)}
     .rb-dots{display:flex;gap:5px;opacity:0;transform:translate(-50%,-50%) scale(.6)}
-    .rb-dots b{width:7px;height:7px;border-radius:50%;background:#0A0F1E;animation:rb-dot 900ms ease-in-out infinite}
+    .rb-dots b{width:7px;height:7px;border-radius:50%;background:#191919;animation:rb-dot 900ms ease-in-out infinite}
     .rb-dots b:nth-child(2){animation-delay:120ms}
     .rb-dots b:nth-child(3){animation-delay:240ms}
     .rb-ck{width:24px;height:24px;margin:-12px 0 0 -12px;opacity:0;transform:scale(.5);color:#fff}
@@ -735,10 +735,10 @@
       display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;
       padding:56px 56px;border-radius:28px;text-align:left;
       background:
-        radial-gradient(520px circle at 0% 0%,rgba(0,212,255,0.22),transparent 60%),
-        radial-gradient(420px circle at 100% 100%,rgba(245,169,127,0.14),transparent 60%),
-        linear-gradient(135deg,rgba(0,212,255,0.08),rgba(10,15,30,0.25));
-      box-shadow:inset 0 0 0 1px rgba(0,212,255,0.2),0 30px 80px rgba(0,0,0,0.25);
+        radial-gradient(520px circle at 0% 0%,rgba(var(--acc-rgb),0.22),transparent 60%),
+        radial-gradient(420px circle at 100% 100%,rgba(var(--acc-rgb),0.14),transparent 60%),
+        linear-gradient(135deg,rgba(var(--acc-rgb),0.08),rgba(25,25,25,0.25));
+      box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),0.2),0 30px 80px rgba(0,0,0,0.25);
       transition:transform 0.8s cubic-bezier(.32,.72,0,1),box-shadow 0.8s cubic-bezier(.32,.72,0,1);
       cursor:default;
     }
@@ -750,16 +750,16 @@
       animation:rb-spin 12s linear infinite;
     }
     @keyframes rb-spin{to{--rb-angle:360deg}}
-    .resume-block:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(0,212,255,0.35),0 40px 90px rgba(0,212,255,0.14)}
+    .resume-block:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),0.35),0 40px 90px rgba(var(--acc-rgb),0.14)}
     .resume-block-text{display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1}
     .resume-kicker{
       display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
       font-size:0.7rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan);
-      background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:100px;padding:6px 14px;
+      background:rgba(var(--acc-rgb),0.1);border:1px solid rgba(var(--acc-rgb),0.3);border-radius:100px;padding:6px 14px;
     }
     .resume-kicker i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s ease-in-out infinite}
     .resume-block-title{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;color:var(--text);margin-bottom:14px;letter-spacing:-0.03em;line-height:1.1;transition:color 0.4s}
-    .resume-block-title .grad{background-image:linear-gradient(90deg,var(--cyan),var(--cyan2) 50%,#f5a97f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .resume-block-title .grad{background-image:linear-gradient(90deg,var(--cyan),var(--cyan2) 50%,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     .resume-block-sub{font-size:1.05rem;font-weight:500;color:var(--muted);line-height:1.7;max-width:440px;margin:0;transition:color 0.4s}
     .resume-points{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
     .resume-points li{
@@ -770,7 +770,7 @@
     .resume-doc-wrap{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:300px}
     .resume-doc{
       position:relative;width:210px;height:280px;border-radius:14px;padding:20px 18px;
-      background:#fff;color:#0A0F1E;box-shadow:0 24px 60px rgba(0,0,0,0.45);
+      background:#fff;color:#191919;box-shadow:0 24px 60px rgba(0,0,0,0.45);
       transform:rotate(4deg);animation:rb-float 9s cubic-bezier(.45,0,.55,1) infinite;
       transition:transform 0.9s cubic-bezier(.32,.72,0,1);will-change:transform,translate;
       display:flex;flex-direction:column;gap:9px;
@@ -781,16 +781,16 @@
     @keyframes rb-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
     .rd-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
     .rd-logo{width:22px;height:22px;flex-shrink:0;display:block}
-    .rd-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#22d3ee);flex-shrink:0}
+    .rd-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent));flex-shrink:0}
     .rd-name{font-size:0.68rem;font-weight:800;line-height:1.25}
     .rd-name span{display:block;font-size:0.56rem;font-weight:600;color:#5b6475}
     .rd-bar{height:6px;border-radius:3px;background:#e3e9f2}
     .rd-bar.s{width:55%}.rd-bar.m{width:78%}
-    .rd-h{height:8px;width:40%;border-radius:4px;background:#00b8dc;margin-top:6px}
+    .rd-h{height:8px;width:40%;border-radius:4px;background:var(--accent);margin-top:6px}
     .rd-tags{display:flex;gap:5px;flex-wrap:wrap}
-    .rd-tags i{height:14px;width:34px;border-radius:7px;background:rgba(0,212,255,0.2)}
-    .rd-pdf{position:absolute;top:-12px;right:-12px;background:linear-gradient(135deg,#00d4ff,#22d3ee);color:#0A0F1E;font-size:0.64rem;font-weight:900;letter-spacing:0.1em;padding:7px 12px;border-radius:100px;box-shadow:0 8px 20px rgba(0,212,255,0.4)}
-    [data-theme="light"] .resume-doc{box-shadow:0 24px 50px rgba(20,30,60,0.18);border:1px solid #e3e9f2}
+    .rd-tags i{height:14px;width:34px;border-radius:7px;background:rgba(var(--acc-rgb),0.2)}
+    .rd-pdf{position:absolute;top:-12px;right:-12px;background:linear-gradient(135deg,var(--accent),var(--accent));color:#191919;font-size:0.64rem;font-weight:900;letter-spacing:0.1em;padding:7px 12px;border-radius:100px;box-shadow:0 8px 20px rgba(var(--acc-rgb),0.4)}
+    [data-theme="light"] .resume-doc{box-shadow:0 24px 50px rgba(34,34,34,0.18);border:1px solid #e3e9f2}
     @media(max-width:820px){
       .resume-block{grid-template-columns:1fr;padding:40px 28px;gap:8px;text-align:center;margin:64px auto 24px}
       .resume-block-text{align-items:center}
@@ -804,10 +804,10 @@
       margin-top:8px;
     }
     .btn-resume-big .push-label{font-size:1.18rem;font-weight:800;letter-spacing:0.02em}
-    .btn-resume-big .push-inner{padding:22px 48px;gap:12px;color:#0A0F1E}
+    .btn-resume-big .push-inner{padding:22px 48px;gap:12px;color:#191919}
     .btn-resume-big.push-btn .push-outer{background:none}
     .btn-resume-big.push-btn .push-inner{background-image:linear-gradient(135deg,var(--cyan2),var(--cyan))}
-    .btn-resume-big.push-btn .push-label{color:#0A0F1E}
+    .btn-resume-big.push-btn .push-label{color:#191919}
 
 
     /* PROCESS — timeline cards (BrewedOps Motion Library, "Timeline cards") */
@@ -817,11 +817,11 @@
     }
     .proc-tl ol{display:grid;gap:18px;list-style:none}
     .proc-ln{position:absolute;left:11px;top:30px;bottom:30px;width:3px;border-radius:3px;background:var(--border2);overflow:hidden}
-    .proc-ln i{display:block;height:0;background:linear-gradient(180deg,var(--cyan),var(--cyan2));box-shadow:0 0 12px rgba(0,212,255,0.7);will-change:height}
+    .proc-ln i{display:block;height:0;background:linear-gradient(180deg,var(--cyan),var(--cyan2));box-shadow:0 0 12px rgba(var(--acc-rgb),0.7);will-change:height}
     .proc-it{position:relative}
     .proc-dt{
       position:absolute;left:-41.5px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;
-      background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(0,212,255,0.45);
+      background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(var(--acc-rgb),0.45);
       transform:scale(0);transition:transform 500ms var(--bounce);
     }
     .proc-card{
@@ -832,7 +832,7 @@
       opacity:0;transform:translateX(18px);
       transition:opacity 600ms ease,transform 700ms var(--ease),border-color 0.25s,box-shadow 0.25s,background 0.3s;
     }
-    .proc-card:hover{border-color:rgba(0,212,255,0.4);box-shadow:0 16px 44px var(--shadow)}
+    .proc-card:hover{border-color:rgba(var(--acc-rgb),0.4);box-shadow:0 16px 44px var(--shadow)}
     .proc-it.on .proc-dt{transform:none}
     .proc-it.on .proc-card{opacity:1;transform:none}
     .proc-step{font:600 0.68rem/1 'SF Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan)}
@@ -845,7 +845,7 @@
        PROCESS
     ══════════════════════════════════════ */
     #process{background:transparent;transition:background 0.4s}
-    [data-theme="dark"] #process{background:rgba(10,15,30,0.9)}
+    [data-theme="dark"] #process{background:rgba(25,25,25,0.9)}
     [data-theme="light"] #process{background:rgba(250,249,245,0.94)}
     .process-steps{display:flex;flex-direction:column}
     .proc-row{
@@ -857,11 +857,11 @@
     .proc-row:hover{padding-left:8px}
     .proc-num{
       font-size:0.75rem;font-weight:700;color:var(--accent);
-      background:var(--accent-glow);border:1px solid rgba(245,169,127,0.3);
+      background:var(--accent-glow);border:1px solid rgba(var(--acc-rgb),0.3);
       border-radius:6px;padding:6px 10px;text-align:center;
       transition:background 0.2s,color 0.2s;
     }
-    .proc-row:hover .proc-num{background:rgba(245,169,127,0.28);color:var(--accent)}
+    .proc-row:hover .proc-num{background:rgba(var(--acc-rgb),0.28);color:var(--accent)}
     .proc-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px;transition:color 0.4s}
     .proc-row:hover .proc-title{color:var(--accent)}
     .proc-desc{font-size:0.875rem;color:var(--muted);line-height:1.75;transition:color 0.4s}
@@ -870,7 +870,7 @@
        CONTACT
     ══════════════════════════════════════ */
     #contact{background:transparent;padding:100px 6%;position:relative;z-index:1;transition:background 0.4s}
-    [data-theme="dark"] #contact{background:linear-gradient(180deg,rgba(15,23,42,0.7) 0%,rgba(10,15,30,0.85) 100%)}
+    [data-theme="dark"] #contact{background:linear-gradient(180deg,rgba(34,34,34,0.7) 0%,rgba(25,25,25,0.85) 100%)}
     [data-theme="light"] #contact{background:linear-gradient(180deg,rgba(243,241,234,0.75) 0%,rgba(250,249,245,0.85) 100%)}
     .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;max-width:1100px;margin:0 auto}
     @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px}}
@@ -891,7 +891,7 @@
     .c-detail:last-child{border-bottom:none}
     .c-icon{
       width:38px;height:38px;border-radius:8px;
-      background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.18);
+      background:rgba(var(--acc-rgb),0.08);border:1px solid rgba(var(--acc-rgb),0.18);
       display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
     }
     .c-label{font-size:0.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:2px;transition:color 0.4s}
@@ -919,17 +919,17 @@
       font-family:var(--font-body);font-size:0.88rem;outline:none;width:100%;
       transition:border-color 0.18s,background 0.18s,color 0.4s;
     }
-    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--cyan);background:rgba(0,212,255,0.04)}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--cyan);background:rgba(var(--acc-rgb),0.04)}
     .fg textarea{min-height:110px;resize:vertical}
-    [data-theme="dark"] .fg select option{background:#111827}
+    [data-theme="dark"] .fg select option{background:#222222}
     [data-theme="light"] .fg select option{background:#ffffff}
     .fsub{
-      font-size:0.9rem;font-weight:700;color:#0A0F1E;
+      font-size:0.9rem;font-weight:700;color:#191919;
       background:var(--cyan);border:none;padding:15px;
       border-radius:var(--r2);cursor:pointer;width:100%;
       transition:opacity 0.18s,transform 0.15s,box-shadow 0.2s;
     }
-    .fsub:hover{opacity:0.88;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,255,0.35)}
+    .fsub:hover{opacity:0.88;transform:translateY(-2px);box-shadow:0 8px 28px rgba(var(--acc-rgb),0.35)}
     .form-ok{
       display:none;background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.2);
       border-radius:var(--r2);padding:16px;color:#4ade80;font-size:0.88rem;text-align:center;margin-top:12px;
@@ -954,7 +954,7 @@
       color:var(--muted);text-decoration:none;font-size:0.95rem;
       transition:border-color 0.18s,color 0.18s,background 0.18s,transform 0.15s;
     }
-    .soc:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,0.06);transform:translateY(-2px)}
+    .soc:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(var(--acc-rgb),0.06);transform:translateY(-2px)}
     .footer-copy{font-size:0.72rem;color:var(--muted);transition:color 0.4s}
 
     /* ══════════════════════════════════════
@@ -1015,7 +1015,7 @@
     .faq-t{flex:1;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;line-height:1.3;color:var(--text)}
     .faq-icon{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:transform 520ms cubic-bezier(.32,.72,0,1),color 300ms ease,border-color 300ms ease}
     .faq-item.open .faq-n{color:var(--cyan)}
-    .faq-item.open .faq-icon{transform:rotate(45deg);color:var(--cyan);border-color:rgba(0,212,255,0.4)}
+    .faq-item.open .faq-icon{transform:rotate(45deg);color:var(--cyan);border-color:rgba(var(--acc-rgb),0.4)}
     .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 520ms cubic-bezier(.32,.72,0,1)}
     .faq-item.open .faq-a{grid-template-rows:1fr}
     .faq-a-inner{overflow:hidden;min-height:0}
@@ -1034,7 +1034,7 @@
     .detail-lead{font-size:0.9rem;line-height:1.7;color:var(--muted)}
     .detail-cards{display:grid;gap:16px}
     .detail-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:24px 26px;transition:border-color 0.2s,background 0.3s}
-    .detail-card:hover{border-color:rgba(0,212,255,0.4)}
+    .detail-card:hover{border-color:rgba(var(--acc-rgb),0.4)}
     .detail-card h4{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:8px}
     .detail-card p{font-size:0.9rem;line-height:1.7;color:var(--muted)}
     .detail-card .fit{margin-top:12px;font-size:0.8rem;color:var(--text)}
@@ -1059,13 +1059,13 @@
     /* ── services: numbered rail, ghost numerals, accent cards ── */
     #services-detail .detail-group{position:relative;border-top:none;padding:56px 0 56px 44px;margin:0}
     #services-detail .detail-group:first-of-type{margin-top:40px}
-    #services-detail .detail-group::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--cyan) 12%,rgba(0,212,255,.25) 88%,transparent);opacity:.55}
-    #services-detail .detail-group::after{content:'';position:absolute;left:0;top:50%;margin-top:-8px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--bg,#0A0F1E);border:2px solid var(--cyan);box-shadow:0 0 0 5px rgba(0,212,255,.12),0 0 18px rgba(0,212,255,.45)}
+    #services-detail .detail-group::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--cyan) 12%,rgba(var(--acc-rgb),.25) 88%,transparent);opacity:.55}
+    #services-detail .detail-group::after{content:'';position:absolute;left:0;top:50%;margin-top:-8px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--bg,#191919);border:2px solid var(--cyan);box-shadow:0 0 0 5px rgba(var(--acc-rgb),.12),0 0 18px rgba(var(--acc-rgb),.45)}
     #services-detail .detail-group>div:first-child{position:relative;align-self:start;position:sticky;top:110px}
     #services-detail .detail-title{font-size:1.65rem}
     #services-detail .detail-card{position:relative;overflow:hidden;padding:26px 28px 24px 32px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-    #services-detail .detail-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--cyan),var(--accent,#F5A97F));opacity:.55;transition:opacity .3s,width .3s}
-    #services-detail .detail-card::after{content:'';position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.14),transparent 70%);opacity:0;transition:opacity .35s}
+    #services-detail .detail-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--cyan),var(--accent,var(--accent)));opacity:.55;transition:opacity .3s,width .3s}
+    #services-detail .detail-card::after{content:'';position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(var(--acc-rgb),.14),transparent 70%);opacity:0;transition:opacity .35s}
     #services-detail .detail-card:hover::before{opacity:1;width:4px}
     #services-detail .detail-card:hover::after{opacity:1}
     #services-detail .detail-card .fit{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border2)}
@@ -1160,7 +1160,7 @@
 
     /* critique pass 2: one card language across Home + Services */
     .svc-card{border-radius:var(--r2,14px)!important;background:var(--card)!important;position:relative;padding-left:32px!important}
-    .svc-card::before{content:''!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:3px!important;height:auto!important;background:linear-gradient(to bottom,var(--cyan),var(--accent,#F5A97F))!important;opacity:.55!important}
+    .svc-card::before{content:''!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;width:3px!important;height:auto!important;background:linear-gradient(to bottom,var(--cyan),var(--accent,var(--accent)))!important;opacity:.55!important}
     .svc-card:hover::before{opacity:1!important;width:4px!important}
     .svc-spotlight{display:none!important}
     .svc-card:hover .svc-icon{transform:none!important}
@@ -1197,13 +1197,13 @@
 
     /* how it works: a colour per step */
     .proc-tl ol{counter-reset:ps}
-    .proc-it{counter-increment:ps;--c:#00d4ff}
-    .proc-it:nth-child(2){--c:#8b5cf6}
-    .proc-it:nth-child(3){--c:#f5a97f}
+    .proc-it{counter-increment:ps;--c:var(--accent)}
+    .proc-it:nth-child(2){--c:var(--accent)}
+    .proc-it:nth-child(3){--c:var(--accent)}
     .proc-it:nth-child(4){--c:#34d399}
-    .proc-it:nth-child(5){--c:#f472b6}
+    .proc-it:nth-child(5){--c:var(--accent)}
     .proc-ln{background:color-mix(in srgb,var(--text) 10%,transparent)!important}
-    .proc-ln i{background:linear-gradient(180deg,#00d4ff 0%,#8b5cf6 28%,#f5a97f 52%,#34d399 76%,#f472b6 100%)!important;box-shadow:0 0 14px rgba(139,92,246,.55)!important}
+    .proc-ln i{background:linear-gradient(180deg,var(--accent) 0%,var(--accent) 28%,var(--accent) 52%,#34d399 76%,var(--accent) 100%)!important;box-shadow:0 0 14px rgba(var(--acc-rgb),.55)!important}
     .proc-dt{border-color:var(--c)!important;box-shadow:0 0 16px color-mix(in srgb,var(--c) 65%,transparent)!important}
     .proc-card{position:relative;overflow:hidden;padding-left:34px!important;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 14%,transparent) 0%,transparent 55%),var(--glass-bg)!important;border-color:color-mix(in srgb,var(--c) 28%,var(--glass-border))!important}
     .proc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
@@ -1225,6 +1225,29 @@
 </style>
 <link rel="stylesheet" href="css/motion.css"/>
 <script src="js/motion-boot.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style id="ambient-drift">
+/* ambient drift: two very soft champagne-gold light pools that slowly wander behind the content (compositor-only) */
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;
+  width:70vmax;height:70vmax;will-change:transform;contain:strict;
+  background:radial-gradient(closest-side,rgba(182,154,104,.18),rgba(182,154,104,.07) 45%,transparent 72%)}
+body::before{top:-25vmax;left:-18vmax;animation:ambA 38s ease-in-out infinite alternate}
+body::after{bottom:-30vmax;right:-20vmax;animation:ambB 46s ease-in-out infinite alternate;
+  background:radial-gradient(closest-side,rgba(203,180,135,.14),rgba(182,154,104,.055) 45%,transparent 72%)}
+[data-theme="light"] body::before,[data-theme="light"] body::after{mix-blend-mode:multiply;
+  background:radial-gradient(closest-side,rgba(52,93,157,.10),rgba(52,93,157,.04) 45%,transparent 72%)}
+@keyframes ambA{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(22vmax,10vmax,0) scale(1.12)}100%{transform:translate3d(8vmax,26vmax,0) scale(.95)}}
+@keyframes ambB{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-24vmax,-12vmax,0) scale(1.1)}100%{transform:translate3d(-8vmax,-28vmax,0) scale(.94)}}
+@media(max-width:640px){body::before,body::after{width:110vmax;height:110vmax}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+</style>
+<style id="ambient-texture">
+/* subtle site background: fine dot grid, centre-weighted, fixed behind everything */
+html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(182,154,104,.22) 1px,transparent 1.2px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 10%,transparent 78%);opacity:.55}
+[data-theme="light"] html::before,html[data-theme="light"]::before{background-image:radial-gradient(rgba(52,93,157,.20) 1px,transparent 1.2px);opacity:.45}
+</style>
 </head>
 <body>
 <div class="curtain" id="pageCurtain" aria-hidden="true"></div>
@@ -1902,29 +1925,31 @@ if (navBurger && navMobilePanel) {
         { icon: '📋', label: 'Trigger', title: 'Application Submitted', desc: 'Make.com watches the form and catches the discovery call submission', badge: 'trigger' },
         { icon: '🔎', label: 'Step 01', title: 'Answers Formatted', desc: 'Make.com parses goals, budget, and timeline from the form', badge: 'action' },
         { icon: '🤖', label: 'Step 02', title: 'AI Fit Score', desc: 'Make.com AI Agent (Claude) scores lead fit against your ideal client profile', badge: 'action' },
-        { icon: '📞', label: 'Step 03', title: 'AI Voice Call Placed', desc: 'Vapi voice agent calls the prospect to confirm interest and availability', badge: 'action' },
-        { icon: '{}', label: 'Step 04', title: 'Call Outcome Checked', desc: 'IF the prospect confirms on the call → continue to booking. IF not → log the outcome and end.', badge: 'condition' },
-        { icon: '📊', label: 'Step 05', title: 'Logged in GoHighLevel', desc: 'Prospect added to your GHL pipeline with an AI summary', badge: 'action' },
-        { icon: '📅', label: 'Step 06', title: 'Call Auto-Booked', desc: 'GoHighLevel calendar link sent, high-fit leads prioritized', badge: 'action' },
-        { icon: '📈', label: 'Step 07', title: 'Logged to Sheets', desc: 'Prospect appended to a Google Sheets pipeline tracker for reporting', badge: 'action' },
-        { icon: '🗒️', label: 'Step 08', title: 'Logged to Notion', desc: 'Call summary and AI notes saved to your Notion client database', badge: 'action' },
-        { icon: '📌', label: 'Step 09', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Prep call notes" — assigned to you', badge: 'action' },
+        { icon: '📊', label: 'Step 03', title: 'Logged in GoHighLevel', desc: 'Prospect added to your GHL pipeline with an AI summary', badge: 'action' },
+        { icon: '⏰', label: 'Step 04', title: 'Call Task Created', desc: 'GoHighLevel creates a task for the assigned agent to call the lead in an hour', badge: 'action' },
+        { icon: '{}', label: 'Step 05', title: 'Call Logged?', desc: 'IF the assigned agent logged a call or called the lead → continue. IF not → keep the task open and remind the agent.', badge: 'condition' },
+        { icon: '🏷️', label: 'Step 06', title: 'Lead Tagged Contacted', desc: 'GoHighLevel tags the lead as Contacted so the pipeline always shows who has been reached', badge: 'action' },
+        { icon: '📅', label: 'Step 07', title: 'Call Auto-Booked', desc: 'GoHighLevel calendar link sent, high-fit leads prioritized', badge: 'action' },
+        { icon: '📈', label: 'Step 08', title: 'Logged to Sheets', desc: 'Prospect appended to a Google Sheets pipeline tracker for reporting', badge: 'action' },
+        { icon: '🗒️', label: 'Step 09', title: 'Logged to Notion', desc: 'Call summary and AI notes saved to your Notion client database', badge: 'action' },
+        { icon: '📌', label: 'Step 10', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Prep call notes" — assigned to you', badge: 'action' },
         { icon: '✅', label: 'Done', title: 'Coach Notified', desc: 'Make.com pings Slack with the AI summary before the call', badge: 'done' }
       ],
       logLines: [
         'Trigger fired → new discovery call application received via Make.com',
         'Make.com → parsed: goal ✓  budget ✓  timeline ✓',
         'Make.com AI Agent (Claude) → scoring fit against ICP... match: 91/100, "high intent"',
-        'Vapi → AI voice call placed... prospect confirmed availability and interest',
-        'IF confirmed on call → TRUE → continuing to booking (ELSE branch would log & end here)',
         'GoHighLevel → prospect card created in pipeline with AI notes',
+        'GoHighLevel → task created: "Call the lead" assigned to the agent, due in 1 hour',
+        'IF call logged by the assigned agent → TRUE → continuing (ELSE branch would keep the task open and remind the agent)',
+        'GoHighLevel → tag added: Contacted',
         'GoHighLevel calendar → priority slot booked for Thursday 10:00 AM',
         'Make.com → prospect logged to Google Sheets "Pipeline Tracker"',
         'Make.com → call summary logged to Notion client database',
         'Make.com → Asana task "Prep call notes" assigned to coach',
         'Make.com → Slack notified with 2-line AI summary before the call'
       ],
-      result: 'the application was scored for fit by AI, confirmed live over an automated Vapi call, and routed by a simple IF/ELSE check — confirmed prospects get booked, logged to Sheets and Notion, and prepped for you in Asana automatically; anything unconfirmed gets logged instead of filling your calendar with a no-show.',
+      result: 'the application was scored for fit by AI, given a call task for the assigned agent, checked against the call log and tagged Contacted — contacted prospects get booked, logged to Sheets and Notion, and prepped for you in Asana automatically; anything not yet called stays an open task instead of filling your calendar with a no-show.',
       stepDelay: 700,
       aiExtra: 2000
     },
@@ -1937,29 +1962,31 @@ if (navBurger && navMobilePanel) {
         { icon: '🏠', label: 'Trigger', title: 'New Inquiry Captured', desc: 'Make.com watches the listing page and catches the buyer inquiry', badge: 'trigger' },
         { icon: '🔎', label: 'Step 01', title: 'Contact Formatted', desc: 'Make.com parses name, phone, and listing ID', badge: 'action' },
         { icon: '🤖', label: 'Step 02', title: 'AI Qualifies Lead', desc: 'Make.com AI Agent (Claude) reads the message for budget & urgency', badge: 'action' },
-        { icon: '📞', label: 'Step 03', title: 'AI Voice Call Placed', desc: 'Vapi voice agent calls the buyer to confirm interest and showing time', badge: 'action' },
-        { icon: '{}', label: 'Step 04', title: 'Call Outcome Checked', desc: 'IF the buyer confirms on the call → continue to booking. IF not → log the outcome and end.', badge: 'condition' },
-        { icon: '📊', label: 'Step 05', title: 'Synced to GoHighLevel', desc: 'Contact created in GoHighLevel, tagged by property type', badge: 'action' },
-        { icon: '📅', label: 'Step 06', title: 'Showing Scheduled', desc: 'Make.com sends the Calendly link, showing auto-booked', badge: 'action' },
-        { icon: '📈', label: 'Step 07', title: 'Logged to Sheets', desc: 'Buyer activity appended to a Google Sheets tracker for the team', badge: 'action' },
-        { icon: '🗒️', label: 'Step 08', title: 'Logged to Notion', desc: 'Call summary and AI notes saved to your Notion CRM database', badge: 'action' },
-        { icon: '📌', label: 'Step 09', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Confirm showing" — assigned to the agent', badge: 'action' },
+        { icon: '📊', label: 'Step 03', title: 'Synced to GoHighLevel', desc: 'Contact created in GoHighLevel, tagged by property type', badge: 'action' },
+        { icon: '⏰', label: 'Step 04', title: 'Call Task Created', desc: 'GoHighLevel creates a task for the assigned agent to call the lead in an hour', badge: 'action' },
+        { icon: '{}', label: 'Step 05', title: 'Call Logged?', desc: 'IF the assigned agent logged a call or called the lead → continue. IF not → keep the task open and remind the agent.', badge: 'condition' },
+        { icon: '🏷️', label: 'Step 06', title: 'Lead Tagged Contacted', desc: 'GoHighLevel tags the lead as Contacted so the pipeline always shows who has been reached', badge: 'action' },
+        { icon: '📅', label: 'Step 07', title: 'Showing Scheduled', desc: 'Make.com sends the Calendly link, showing auto-booked', badge: 'action' },
+        { icon: '📈', label: 'Step 08', title: 'Logged to Sheets', desc: 'Buyer activity appended to a Google Sheets tracker for the team', badge: 'action' },
+        { icon: '🗒️', label: 'Step 09', title: 'Logged to Notion', desc: 'Call summary and AI notes saved to your Notion CRM database', badge: 'action' },
+        { icon: '📌', label: 'Step 10', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Confirm showing" — assigned to the agent', badge: 'action' },
         { icon: '✅', label: 'Done', title: 'Agent Notified', desc: 'Make.com sends a Slack alert for same-day follow-up', badge: 'done' }
       ],
       logLines: [
         'Trigger fired → buyer inquiry received on listing #4471 via Make.com',
         'Make.com → parsed: name ✓  phone ✓  listing ID ✓',
         'Make.com AI Agent (Claude) → reading message... budget: $450–500k, urgency: "this month"',
-        'Vapi → AI voice call placed... buyer confirmed interest and showing time',
-        'IF confirmed on call → TRUE → continuing to booking (ELSE branch would log & end here)',
         'POST /contacts → GoHighLevel API (201 Created), tagged "hot-buyer"',
+        'GoHighLevel → task created: "Call the lead" assigned to the agent, due in 1 hour',
+        'IF call logged by the assigned agent → TRUE → continuing (ELSE branch would keep the task open and remind the agent)',
+        'GoHighLevel → tag added: Contacted',
         'Make.com → Calendly showing slot sent for tomorrow 4:00 PM',
         'Make.com → buyer logged to Google Sheets "Buyer Activity" tracker',
         'Make.com → call summary logged to Notion CRM database',
         'Make.com → Asana task "Confirm showing" assigned to agent',
         'Make.com → Slack notified: showing confirmed for tomorrow 4:00 PM'
       ],
-      result: 'the inquiry was qualified by AI, confirmed live over an automated Vapi call, and routed by a simple IF/ELSE check — confirmed buyers get scheduled, logged to Sheets and Notion, and assigned to the agent in Asana automatically; anything unconfirmed gets logged instead of wasting a showing slot.',
+      result: 'the inquiry was qualified by AI, given a call task for the assigned agent, checked against the call log and tagged Contacted — contacted buyers get scheduled, logged to Sheets and Notion, and assigned to the agent in Asana automatically; anything not yet called stays an open task instead of wasting a showing slot.',
       stepDelay: 750,
       aiExtra: 2300
     },
@@ -1972,29 +1999,31 @@ if (navBurger && navMobilePanel) {
         { icon: '📋', label: 'Trigger', title: 'Appointment Requested', desc: 'Make.com watches the form and catches the patient intake submission', badge: 'trigger' },
         { icon: '🔎', label: 'Step 01', title: 'Info Formatted', desc: 'Make.com parses name, insurance, and reason for visit', badge: 'action' },
         { icon: '🤖', label: 'Step 02', title: 'AI Pre-Triage', desc: 'Make.com AI Agent (Claude) reads and flags urgency from the symptoms described', badge: 'action' },
-        { icon: '📞', label: 'Step 03', title: 'AI Voice Call Placed', desc: 'Vapi voice agent calls the patient to confirm symptoms and preferred time', badge: 'action' },
-        { icon: '{}', label: 'Step 04', title: 'Call Outcome Checked', desc: 'IF the patient confirms on the call → continue to booking. IF not → log the outcome and end.', badge: 'condition' },
-        { icon: '📊', label: 'Step 05', title: 'Synced to GoHighLevel', desc: 'Patient record created in your GoHighLevel CRM', badge: 'action' },
-        { icon: '📅', label: 'Step 06', title: 'Slot Scheduled', desc: 'Make.com books the next available slot based on urgency level', badge: 'action' },
-        { icon: '📈', label: 'Step 07', title: 'Logged to Sheets', desc: 'Patient intake appended to a Google Sheets tracker for the front desk', badge: 'action' },
-        { icon: '🗒️', label: 'Step 08', title: 'Logged to Notion', desc: 'Call summary and triage notes saved to your Notion patient log', badge: 'action' },
-        { icon: '📌', label: 'Step 09', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Prep patient file" — assigned to staff', badge: 'action' },
+        { icon: '📊', label: 'Step 03', title: 'Synced to GoHighLevel', desc: 'Patient record created in your GoHighLevel CRM', badge: 'action' },
+        { icon: '⏰', label: 'Step 04', title: 'Call Task Created', desc: 'GoHighLevel creates a task for the assigned agent to call the lead in an hour', badge: 'action' },
+        { icon: '{}', label: 'Step 05', title: 'Call Logged?', desc: 'IF the assigned agent logged a call or called the lead → continue. IF not → keep the task open and remind the agent.', badge: 'condition' },
+        { icon: '🏷️', label: 'Step 06', title: 'Lead Tagged Contacted', desc: 'GoHighLevel tags the lead as Contacted so the pipeline always shows who has been reached', badge: 'action' },
+        { icon: '📅', label: 'Step 07', title: 'Slot Scheduled', desc: 'Make.com books the next available slot based on urgency level', badge: 'action' },
+        { icon: '📈', label: 'Step 08', title: 'Logged to Sheets', desc: 'Patient intake appended to a Google Sheets tracker for the front desk', badge: 'action' },
+        { icon: '🗒️', label: 'Step 09', title: 'Logged to Notion', desc: 'Call summary and triage notes saved to your Notion patient log', badge: 'action' },
+        { icon: '📌', label: 'Step 10', title: 'Task Assigned', desc: 'Make.com creates an Asana task — "Prep patient file" — assigned to staff', badge: 'action' },
         { icon: '✅', label: 'Done', title: 'Front Desk Notified', desc: 'Make.com alerts staff via Slack/SMS with the AI summary', badge: 'done' }
       ],
       logLines: [
         'Trigger fired → new patient intake form submitted via Make.com',
         'Make.com → parsed: name ✓  insurance ✓  reason for visit ✓',
         'Make.com AI Agent (Claude) → pre-triage read... urgency flagged: "moderate, same-week"',
-        'Vapi → AI voice call placed... patient confirmed symptoms and preferred time',
-        'IF confirmed on call → TRUE → continuing to booking (ELSE branch would log & end here)',
         'POST /contacts → GoHighLevel API (201 Created)',
+        'GoHighLevel → task created: "Call the lead" assigned to the agent, due in 1 hour',
+        'IF call logged by the assigned agent → TRUE → continuing (ELSE branch would keep the task open and remind the agent)',
+        'GoHighLevel → tag added: Contacted',
         'Make.com → next available same-week slot booked automatically',
         'Make.com → patient logged to Google Sheets front-desk tracker',
         'Make.com → triage notes logged to Notion patient log',
         'Make.com → Asana task "Prep patient file" assigned to staff',
         'Make.com → Slack/SMS front desk notified with AI triage summary'
       ],
-      result: 'the intake was pre-triaged by AI, confirmed live over an automated Vapi call, and routed by a simple IF/ELSE check — confirmed patients get scheduled, logged to Sheets and Notion, and prepped for staff in Asana automatically; anything unconfirmed gets logged instead of holding a slot open.',
+      result: 'the intake was pre-triaged by AI, given a call task for the assigned agent, checked against the call log and tagged Contacted — contacted patients get scheduled, logged to Sheets and Notion, and prepped for staff in Asana automatically; anything not yet called stays an open task instead of holding a slot open.',
       stepDelay: 800,
       aiExtra: 3200
     },
@@ -2363,5 +2392,137 @@ setTimeout(go,900)})();
 <script src="js/vendor/SplitText.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/motion.js"></script>
+<style id="palette-v3">
+/* ============================================================
+   PALETTE V3 — Charcoal / Champagne / Antique Gold (dark)  ·  Warm White / Ink / Muted Cobalt (light)
+   All colour lives in these tokens. Everything else on the page reads from them.
+   ============================================================ */
+:root{
+  --font-head:'Manrope','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --r:10px; --r2:6px;
+}
+[data-theme="dark"]{
+  --acc-rgb:182,154,104;
+  --bg:#191919; --bg2:#292929; --bg3:#292929; --card:#222222; --card2:#292929;
+  --text:#F7F4ED; --muted:#E9E1D3; --dim:#3A3834;
+  --accent:#B69A68; --cyan:#B69A68; --cyan2:#CBB487; --accent-hover:#CBB487; --on-accent:#191919;
+  --border:#3A3834; --border2:#4B4842;
+  --nav-bg:rgba(25,25,25,.92);
+  --glass-bg:#222222; --glass-bg-hover:#292929; --glass-border:#3A3834; --glass-highlight:transparent;
+  --glass-shadow:0 1px 2px rgba(0,0,0,.28);
+  --section-alt:#1F1F1F; --stat-bg:#222222; --input-bg:#222222; --input-border:#3A3834;
+  --navy:#191919; --navy2:#292929; --shadow:rgba(0,0,0,.28);
+  --cyan-glow:transparent; --accent-glow:transparent;
+}
+[data-theme="light"]{
+  --acc-rgb:52,93,157;
+  --bg:#F5F3EE; --bg2:#FFFFFF; --bg3:#EFECE5; --card:#FFFFFF; --card2:#FAF8F4;
+  --text:#171B20; --muted:#737A83; --dim:#E5E3DD;
+  --accent:#345D9D; --cyan:#345D9D; --cyan2:#284A7E; --accent-hover:#284A7E; --on-accent:#FFFFFF;
+  --border:#E5E3DD; --border2:#D6D3CB;
+  --nav-bg:rgba(245,243,238,.94);
+  --glass-bg:#FFFFFF; --glass-bg-hover:#FAF8F4; --glass-border:#E5E3DD; --glass-highlight:transparent;
+  --glass-shadow:0 1px 2px rgba(23,27,32,.06);
+  --section-alt:#EFECE5; --stat-bg:#FFFFFF; --input-bg:#FFFFFF; --input-border:#D6D3CB;
+  --navy:#171B20; --navy2:#22272E; --shadow:rgba(23,27,32,.10);
+  --cyan-glow:transparent; --accent-glow:transparent;
+}
+
+/* remove the decorative layers */
+#sparkles-bg,#aurora-mesh,#ai-lines-canvas,.aurora-blob,.svc-spotlight{display:none!important}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:400}
+
+/* typography */
+h1,h2,h3,h4,.hero-heading,.section-heading,.svc-title,.footer-name,.nav-logo-text{font-family:var(--font-head);font-weight:700;letter-spacing:-.025em}
+.hero-heading{font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.section-heading{font-weight:700;line-height:1.12}
+.section-label,.hero-badge{font-family:var(--font-head);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero-sub,.section-sub,.svc-desc{color:var(--muted);line-height:1.7}
+.grad,.resume-block-title .grad,.hero-heading .accent{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--accent)!important}
+.svc-card:hover .svc-title{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--accent)!important}
+
+/* navigation */
+#navbar,.navbar,nav{background:var(--nav-bg)!important;border-color:var(--border)!important;box-shadow:none!important}
+.nav-links a,.nav-mobile-links a{color:var(--muted);font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active,.nav-mobile-links a:hover,.nav-mobile-links a.active{color:var(--accent)!important}
+.theme-btn{background:transparent!important;border:1px solid var(--border2)!important;color:var(--text)!important;box-shadow:none!important}
+.theme-btn:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+
+/* buttons (the site's push-buttons: flatten them to a single solid surface) */
+.push-btn,.push-btn .push-outer{box-shadow:none!important;background:none!important;border-radius:8px!important;transform:none!important}
+.push-btn .push-inner{border-radius:8px!important;box-shadow:none!important;background-image:none!important;padding:15px 28px}
+.push-btn .push-label{font-family:var(--font-head);font-weight:600;letter-spacing:0}
+.btn-primary.push-btn .push-inner,.nav-cta,.nav-cta-desktop,.nav-cta-mobile,.pg-run-btn,.btn-resume-big{background:var(--accent)!important;background-image:none!important;color:var(--on-accent)!important;border:1px solid var(--accent)!important;box-shadow:none!important;border-radius:8px!important;font-family:var(--font-head);font-weight:600;transition:background .2s,border-color .2s}
+.btn-primary.push-btn .push-label{color:var(--on-accent)!important}
+.btn-primary.push-btn:hover .push-inner,.nav-cta:hover,.pg-run-btn:hover,.btn-resume-big:hover{background:var(--accent-hover)!important;border-color:var(--accent-hover)!important;opacity:1!important}
+.btn-ghost.push-btn .push-outer{border:1px solid var(--border2)!important;background:none!important}
+.btn-ghost.push-btn .push-inner{background:transparent!important;border:0!important}
+.btn-ghost.push-btn .push-label{color:var(--text)!important}
+.btn-ghost.push-btn:hover .push-outer{border-color:var(--accent)!important}
+.btn-ghost.push-btn:hover .push-label{color:var(--accent)!important}
+.btn-ghost.push-btn:hover .push-inner{opacity:1!important}
+
+/* hero */
+#hero{background:none!important}
+.hero-photo-frame{border:1px solid var(--border2)!important;box-shadow:none!important;padding:0}
+.hero-photo-frame img{filter:none!important}
+.hero-badge{background:transparent!important;border:1px solid var(--border2)!important;border-radius:6px!important}
+
+/* cards and panels */
+.svc-card,.pg-panel,.pg-console,.pg-result,.pg-trust-item,.hero-proof,.faq-item,.stat-card,.card{
+  background:var(--card)!important;border:1px solid var(--border)!important;border-radius:var(--r)!important;box-shadow:none!important;background-image:none!important}
+.svc-card:hover,.pg-trust-item:hover,.faq-item:hover{border-color:var(--accent)!important;transform:none!important;box-shadow:0 1px 0 var(--accent) inset!important}
+.svc-icon,.pg-trust-icon,.flow-icon{background:transparent!important;border:1px solid var(--border2)!important;color:var(--accent)!important;box-shadow:none!important;border-radius:8px!important}
+.svc-num,.badge,.flow-badge{border-radius:4px}
+input,textarea,select{background:var(--input-bg)!important;border:1px solid var(--input-border)!important;color:var(--text)!important;border-radius:8px!important;box-shadow:none!important}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)!important;outline:none}
+.section-alt,.section.alt{background:var(--section-alt)}
+footer,.footer{background:var(--bg2)!important;border-top:1px solid var(--border)!important}
+hr,.divider{border-color:var(--border)}
+
+/* full-screen story section */
+.svc-fs-pin{background:var(--bg)!important}
+.fs-art::before{background:var(--card)!important;border-color:var(--border2)!important;box-shadow:none!important}
+.fs-art::after{border-color:var(--border)!important}
+.fs-ico::after{display:none}
+.fs-ico img,.fs-ico svg,.fs-ico .em-ico{filter:none!important}
+.fs-dot{border-color:var(--border2)!important}.fs-dot.on{background:var(--accent)!important;border-color:var(--accent)!important}
+.fs-bar i,.fs-progress i,.m-progress{background:var(--accent)!important}
+.fs-kicker{color:var(--accent)!important}.fs-kicker i{background:var(--accent)!important}
+
+/* the workflow simulator keeps its semantic greens, everything else follows the accent */
+.pg-active .flow-icon{border-color:var(--accent)!important;color:var(--accent)!important}
+::selection{background:rgba(var(--acc-rgb),.28);color:var(--text)}
+
+/* extra refinements */
+.svc-fs-pin::before,.svc-fs-pin::after{display:none!important}
+#navbar.pill,.navbar.pill{box-shadow:none!important;border:1px solid var(--border)!important}
+.fs-title{font-weight:700!important;letter-spacing:-.03em!important}
+.fs-hint,.fs-desc{color:var(--muted)}
+.flow-step.pg-done .flow-icon{color:var(--accent)!important}
+
+/* step colours, badges, resume card: one accent, flat surfaces */
+.proc-it,.proc-it:nth-child(n){--c:var(--accent)!important}
+.proc-ln i{background:var(--accent)!important;box-shadow:none!important}
+.proc-dt{box-shadow:none!important;background:var(--bg)!important}
+.proc-card{background:var(--card)!important;box-shadow:none!important;border-color:var(--border)!important}
+.proc-card:hover{box-shadow:none!important;border-color:var(--accent)!important}
+.proc-step{background:transparent!important;border:1px solid var(--border2)!important;color:var(--accent)!important}
+.resume-block{background:var(--card)!important;background-image:none!important;border:1px solid var(--border)!important;box-shadow:none!important;border-radius:14px!important}
+.resume-block::before,.resume-block::after{display:none!important}
+.resume-block-title{color:var(--text)}
+.resume-doc{box-shadow:0 6px 20px rgba(0,0,0,.18)!important}
+.flow-badge,.flow-badge.action,.flow-badge.trigger{background:transparent!important;border:1px solid var(--border2)!important;color:var(--muted)!important;border-radius:4px!important}
+.flow-badge.trigger{color:var(--accent)!important;border-color:var(--accent)!important}
+.svc-icon,.fs-ico,.pg-trust-icon{color:var(--accent)}
+.pg-run-btn:disabled{opacity:.6}
+
+.pg-console-body,.pg-console-line,.pg-console-line *{color:var(--text)!important}
+.pg-console-line .pg-ts,.pg-ts{color:var(--accent)!important}
+.pg-console-idle,.pg-console-title{color:var(--muted)!important}
+[data-theme="light"] .pg-console{background:#FAF8F4!important}
+</style>
 </body>
 </html>
