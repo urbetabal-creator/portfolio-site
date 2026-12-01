@@ -175,6 +175,17 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 10%,transparent 78%);mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 10%,transparent 78%);opacity:.55}
 [data-theme="light"] html::before,html[data-theme="light"]::before{background-image:radial-gradient(rgba(52,93,157,.20) 1px,transparent 1.2px);opacity:.45}
 </style>
+<style id="responsive-polish">
+.nav-logo-text,.nav-cta{white-space:nowrap}
+@media(max-width:1000px){.nav-links,.nav-cta{display:none!important}.nav-burger{display:flex!important}}
+</style>
+<style id="dot-drift">
+/* dot grid drifts a hair, forever. Phase comes from the wall clock (set in <head>), so every page continues the same motion */
+html::before{inset:-28px!important;will-change:transform;animation:dotDrift 70s linear infinite;animation-delay:calc(var(--dot-t,0s)*-1)}
+@keyframes dotDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(28px,28px,0)}}
+@media(prefers-reduced-motion:reduce){html::before{animation:none}}
+</style>
+<script id="dot-drift-sync">try{document.documentElement.style.setProperty('--dot-t',((Date.now()/1000)%70).toFixed(3)+'s')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>

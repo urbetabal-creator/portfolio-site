@@ -1508,6 +1508,76 @@ html::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 #hero .hero-photo-frame img{position:absolute!important;max-width:none!important;max-height:none!important;height:auto!important;object-fit:fill!important;
   width:307.2%!important;left:-112.4%!important;top:-168.33%!important}
 </style>
+<style id="responsive-polish">
+/* tablet / iPad / phone polish: burger menu up to 1000px so the nav never crowds, no wrapping in the bar */
+.nav-logo-text,.nav-cta{white-space:nowrap}
+@media(max-width:1000px){
+  .nav-links{display:none!important}
+  .nav-cta-desktop{display:none!important}
+  .nav-burger{display:flex!important}
+  .nav-mobile-panel .nav-cta-mobile{display:inline-flex;justify-content:center}
+  .nav-logo-text{font-size:.88rem!important}
+}
+@media(min-width:641px) and (max-width:1000px){
+  .nav-mobile-panel{padding:26px 6% 32px;gap:20px}
+  .nav-mobile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+  .nav-mobile-panel .nav-cta-mobile{align-self:flex-start;padding:12px 26px}
+}
+/* touch: remove sticky hover states and give controls comfortable targets */
+@media(hover:none){.nav-cta:hover{opacity:1}}
+.nav-burger,.theme-btn{min-width:40px;min-height:40px}
+</style>
+<style id="responsive-polish-home">
+/* home hero on tablet: no forced full-height gap under the metric strip */
+@media(max-width:1024px) and (min-width:641px){#hero{min-height:0!important;padding-bottom:72px!important}}
+</style>
+<style id="nav-pill-fix">
+/* nav: the bar layer is clipped to the pill, so the nav element itself must draw no full-width background or outline */
+html body #navbar,html body #navbar.pill{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;
+  --pill-dur:720ms;--pill-ease:cubic-bezier(.65,0,.35,1)}
+#navbar{will-change:transform;backface-visibility:hidden}
+/* bar is ~92% opaque already, so skip the costly live blur (it repaints every frame of the morph) */
+#navbar::before{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:var(--glass-border);
+  transition:clip-path var(--pill-dur) var(--pill-ease),border-color var(--pill-dur) var(--pill-ease),background .4s!important}
+#navbar.pill::before{border-bottom-color:transparent}
+html body #navbar::before{background:rgba(25,25,25,.97)}
+html[data-theme="light"] body #navbar::before{background:rgba(245,243,238,.97)}
+#navbar::after{transition:opacity var(--pill-dur) var(--pill-ease)!important}
+#navbar{transition:transform var(--pill-dur) var(--pill-ease),padding var(--pill-dur) var(--pill-ease)!important}
+@media(min-width:901px){
+  .nav-right{transition:padding-right var(--pill-dur) var(--pill-ease)!important}
+  .theme-btn{transition:background .3s,border-color .3s,right var(--pill-dur) var(--pill-ease),width var(--pill-dur) var(--pill-ease),height var(--pill-dur) var(--pill-ease),margin-top var(--pill-dur) var(--pill-ease),box-shadow var(--pill-dur) var(--pill-ease)!important}
+  #navbar.pill .theme-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--nav-bg)!important;border-color:var(--glass-border)!important;box-shadow:0 10px 30px var(--shadow),0 1px 2px var(--shadow)!important}
+}
+@media(prefers-reduced-motion:reduce){#navbar,#navbar::before,#navbar::after,.theme-btn,.nav-right{transition-duration:.01ms!important}}
+</style>
+<style id="dot-drift">
+/* dot grid drifts a hair, forever. Phase comes from the wall clock (set in <head>), so every page continues the same motion */
+html::before{inset:-28px!important;will-change:transform;animation:dotDrift 70s linear infinite;animation-delay:calc(var(--dot-t,0s)*-1)}
+@keyframes dotDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(28px,28px,0)}}
+@media(prefers-reduced-motion:reduce){html::before{animation:none}}
+</style>
+<script id="dot-drift-sync">try{document.documentElement.style.setProperty('--dot-t',((Date.now()/1000)%70).toFixed(3)+'s')}catch(e){}</script>
+<style id="hero-proof-stable">
+/* the metric strip never shifts: digits are fixed-width and each number has a reserved slot, so only the bar LENGTH animates, once, on load */
+#hero #hpA,#hero #hpB{display:inline-block;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+#hero .hp-bars,#hero .hp-cap{will-change:auto}
+/* arrow stays centred between "68 min" and "3 min" even though "3" sits in a two-digit slot (half a digit shift) */
+#hero .hp-arrow{margin-left:calc(clamp(2.2rem,3.4vw,3rem)*.355);margin-right:calc(clamp(2.2rem,3.4vw,3rem)*-.355)}
+</style>
+<style id="nav-pill-smooth">
+/* nav morph, GPU-only: the full-width bar clears away quickly (no dark strip left behind the pill) while the pill eases in. */
+html body #navbar::before{clip-path:none!important;border-radius:0;opacity:1;transform:none;will-change:opacity;
+  transition:opacity 520ms cubic-bezier(.33,0,.2,1) 120ms!important}
+html body #navbar.pill::before{clip-path:none!important;opacity:0;transform:none;border-bottom-color:transparent;
+  transition:opacity 200ms cubic-bezier(.4,0,1,1)!important}
+html body #navbar::after{background:rgba(25,25,25,.99);opacity:0;transform:scaleX(1.05);transform-origin:50% 50%;will-change:opacity,transform;
+  transition:opacity 300ms cubic-bezier(.4,0,1,1),transform 600ms cubic-bezier(.33,0,.2,1)!important}
+html[data-theme="light"] body #navbar::after{background:rgba(245,243,238,.99)}
+html body #navbar.pill::after{opacity:1;transform:scaleX(1);
+  transition:opacity 520ms cubic-bezier(.33,0,.2,1),transform 720ms cubic-bezier(.22,1,.36,1)!important}
+@media(prefers-reduced-motion:reduce){html body #navbar::before,html body #navbar::after{transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
 </head>
 <body>
 <div class="curtain" id="pageCurtain" aria-hidden="true"></div>
@@ -2765,7 +2835,7 @@ if (navBurger && navMobilePanel) {
 (function(){var el=document.getElementById('heroProof');if(!el)return;
 var A=document.getElementById('hpA'),B=document.getElementById('hpB'),bars=el.querySelectorAll('.hp-bar');
 var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var A0=100,A1=68,B0=68,B1=3;                      // both count down; the bars shrink with the numbers (full bar = 100 min)
+var A0=99,A1=68,B0=68,B1=3;                      // both count down; the bars shrink with the numbers (full bar = 100 min)
 function set(a,b){A.textContent=Math.round(a);B.textContent=Math.round(b);bars[0].style.setProperty('--w',(a/100).toFixed(4));bars[1].style.setProperty('--w',(b/100).toFixed(4))}
 function out3(k){return 1-Math.pow(1-k,3)}function out4(k){return 1-Math.pow(1-k,4)}
 set(rm?A1:A0,rm?B1:B0);
